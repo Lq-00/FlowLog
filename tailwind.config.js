@@ -2,7 +2,7 @@
 export default {
   content: [
     "./index.html",
-    "./*.{js,ts,jsx,tsx}", // 👈 修改了这里：扫描根目录下的代码文件
+    "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {

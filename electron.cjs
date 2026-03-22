@@ -4,19 +4,20 @@ const path = require('path');
 function createWindow() {
   // 1. 创建浏览器窗口
   const win = new BrowserWindow({
-    width: 1200, 
+    width: 1200,
     height: 800,
     minWidth: 900,
     minHeight: 600,
     webPreferences: {
-      // 开启 Node.js 集成，允许在 React 中直接使用 fs (文件系统) 模块
-      nodeIntegration: true,
-      contextIsolation: false, 
-      webSecurity: false // 允许加载本地资源
+      // 安全配置：使用 preload 脚本隔离 Node.js
+      nodeIntegration: false,      // 禁用 Node.js 集成
+      contextIsolation: true,      // 启用上下文隔离
+      webSecurity: true,           // 启用 Web 安全
+      sandbox: false,              // 禁用沙箱，允许 preload 访问 Node.js 模块
+      preload: path.join(__dirname, 'preload.cjs')  // 使用 preload 脚本
     },
-    autoHideMenuBar: true, // 隐藏菜单栏
-    // icon: path.join(__dirname, 'public/favicon.ico') 
-     icon: path.join(__dirname, 'public/favicon.ico') 
+    autoHideMenuBar: true,
+    icon: path.join(__dirname, 'public/favicon.ico')
   });
 
   // 2. 加载应用
@@ -28,8 +29,6 @@ function createWindow() {
   } else {
     // 生产环境：加载本地文件
     win.loadFile(path.join(__dirname, 'dist/index.html'));
-    // 让打包后的软件里也能看到控制台
-    // win.webContents.openDevTools(); 
   }
 }
 

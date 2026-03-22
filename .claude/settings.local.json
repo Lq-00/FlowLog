@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /d/DM/CC-Agent/FlowLog -maxdepth 3 -name *.tsx -o -name *.ts -o -name *.jsx -o -name *.css)",
+      "Bash(./node_modules/.bin/electron /d/DM/CC-Agent/FlowLog/test-electron.cjs)",
+      "Bash(./node_modules/.bin/electron /d/DM/CC-Agent/FlowLog/test-electron.mjs)",
+      "Bash(ELECTRON_MIRROR=\"https://npmmirror.com/mirrors/electron/\" npm install electron@28)",
+      "Bash(export ELECTRON_MIRROR=\"https://cdn.npmmirror.com/binaries/electron/\")",
+      "Bash(./node_modules/.bin/electron /d/DM/CC-Agent/FlowLog/test.cjs)",
+      "Bash(ELECTRON_MIRROR=\"https://cdn.npmmirror.com/binaries/electron/\" npm install electron@28)",
+      "Bash(./node_modules/.bin/electron test.cjs)",
+      "Bash(./node_modules/electron/dist/electron.exe --version)",
+      "Bash(unset ELECTRON_RUN_AS_NODE)"
+    ]
+  }
+}
